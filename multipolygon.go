@@ -37,7 +37,7 @@ func (mp MultiPolygon) Intersection(p2 Polygonal) Polygonal {
 
 // Union returns the combination of mp and p2.
 func (mp MultiPolygon) Union(p2 Polygonal) Polygonal {
-	return mp.op(p2, polyclip.UNION)
+	return groupUnionRings(mp.op(p2, polyclip.UNION))
 }
 
 // XOr returns the area(s) occupied by either mp or p2 but not both.
@@ -50,7 +50,7 @@ func (mp MultiPolygon) Difference(p2 Polygonal) Polygonal {
 	return mp.op(p2, polyclip.DIFFERENCE)
 }
 
-func (mp MultiPolygon) op(p2 Polygonal, op polyclip.Op) Polygonal {
+func (mp MultiPolygon) op(p2 Polygonal, op polyclip.Op) Polygon {
 	var pp polyclip.Polygon
 	for _, ppx := range mp {
 		pp = append(pp, ppx.toPolyClip()...)
